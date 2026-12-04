@@ -8,19 +8,23 @@
 
 :root {
     --blue: #2e92fb;
-
+    --blue-hover: #1876dc;
+    --green: #38b000;
+    --white: #ffffff;
+    --black: #000000;
 }
 
 body {
     min-height: 100vh;
-    background: linear-gradient(to right, #6bfea4,#aafd69);
+    padding: 20px;
+    background: linear-gradient(to right, #6bfea4, #aafd69);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .card {
-    background: black;
+    background: var(--black);
     min-height: 550px;
     max-width: 450px;
     width: 100%;
@@ -34,57 +38,90 @@ body {
 }
 
 .card h1{
-    width:70%;
+    width:100%;
+    max-width: 315px;
     text-align:left;
     margin-bottom:10px;
 }
 
 .card form {
-    gap: 12px;
     display: flex;
     flex-direction: column;
-    width: 70%;
+    gap: 18px;
+    width: 100%;
+    max-width: 315px;
 }
 
 .input-box label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
 }
 
 .input-box input {
-    padding: 12px;
+    padding: 13px;
     width: 100%;
     font-size: 16px;
-    color: green;
+    color: #222;
+    background: var(--white);
+    border: 1px solid #ccc;
+    border-radius: 6px;
     outline: none;
-    border-radius: 4px;
     transition: 0.3s;
-    margin-top: 10px;
-    border: 1px solid;
 }
 
 .input-box input:focus {
-    border-color: green;
+    border-color: var(--green);
     box-shadow: 0 0 8px rgba(56, 176, 0, 0.5);
 
 }
 
 button {
-    padding: 12px;
+    padding: 13px;
     border-radius: 8px;
+    border: none;
     background: var(--blue);
+    color: var(--white);
     font-size: 16px;
     font-weight: bold;
-    margin-top: 10px;
-    border: none;
+    margin-top: 4px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 button:hover {
-    background: blue;
+    background: var(--blue-hover);
     transform: translateY(-2px);
 
 }
 button:active {
     transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+    .card {
+        min-height: 480px;
+        padding: 30px 24px;
+        border-radius: 16px;
+    }
+
+    .card h1 {
+        font-size: 26px;
+    }
+
+    .input-box input, button {
+        font-size: 15px;
+    }
 }
